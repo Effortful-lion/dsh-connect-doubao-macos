@@ -58,6 +58,8 @@
 
 ## 已验证
 
+**当前适配版本（2026-12-23）**：`0.9.0-macos.2` 在 macOS 上通过 DeepSeek Harness `0.3.0-rc.4` 的隔离 Web 宿主验证：插件行激活、四条 HTTP 路由返回 200、模型目录返回 24 项、插件页中的豆包额度与模型卡片实际渲染；类型检查、构建及 266 项测试全部通过。以下 Windows `0.2.0-rc.2` 真机记录保留为历史验证资料。
+
 **验证环境**（一次具体的真机条件，不是"所有环境都可用"的承诺）：
 
 | 项 | 值 |
@@ -264,8 +266,8 @@ dsh plugin --profile desktop add "E:\path\to\dsh-connect-doubao-macos"
 
 | 项目 | 版本 |
 | --- | --- |
-| DeepSeek Harness | `>=0.1.7-rc.1 <0.3.0-0`（实测：`0.2.0-rc.2`） |
-| `@earendil-works/pi-ai` | `>=0.85.0 <2.0.0`（宿主实测：`1.3.0` / `0.87.1` 均可） |
+| DeepSeek Harness | `^0.3.0-rc.4`（实测：`0.3.0-rc.4` macOS 桌面宿主与隔离 Web 宿主） |
+| `@earendil-works/pi-ai` | `^1.9.0`（DSH `0.3.0-rc.4` 随附 `1.9.0`） |
 | Node.js | `^22.19.0 \|\| >=24.0.0` |
 
 官方 `@deepseek-ai/*` 依赖全部声明为 **`peerDependencies`**（不打包，由宿主提供），

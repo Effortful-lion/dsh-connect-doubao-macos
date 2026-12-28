@@ -38,7 +38,6 @@ const CLIENT_EXTERNALS = [
   '@deepseek-ai/cordis',
   '@deepseek-ai/dsh-client-ui-slots',
   '@deepseek-ai/dsh-client-ui-settings/client',
-  '@deepseek-ai/dsh-client-ui-settings-plugins/client',
   '@deepseek-ai/dsh-client-locale/client',
   '@deepseek-ai/dsh-client-ui-renderer/client',
 ] as const

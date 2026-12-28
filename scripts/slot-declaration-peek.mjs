@@ -28,7 +28,7 @@ function walk(dir, depth = 0, out = []) {
 const needles = ['settings.section', 'settings.plugin.item', 'settings.section.declare', 'declareSlot', 'slots.declare']
 const hits = new Map()
 
-for (const pkg of ['dsh-client-ui-settings', 'dsh-client-ui-slots', 'dsh-client-ui-settings-general', 'dsh-client-ui-settings-plugins', 'dsh-client-ui-layout']) {
+for (const pkg of ['dsh-client-ui-settings', 'dsh-client-ui-slots', 'dsh-client-ui-settings-general', 'dsh-client-ui-layout']) {
   for (const file of walk(ASAR + pkg)) {
     // Only the client face declares/uses slots.
     if (!/client/i.test(file) && !/general/i.test(file)) continue

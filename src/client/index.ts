@@ -18,7 +18,6 @@ import type { Context } from '@deepseek-ai/cordis'
 // and declare the `slots` / `locale` services. Whichever host line ships them
 // supplies the augmentation; they are never imported at runtime.
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
-import type {} from '@deepseek-ai/dsh-client-ui-settings-plugins/client'
 import type {} from '@deepseek-ai/dsh-client-locale/client'
 import type {} from '@deepseek-ai/dsh-client-ui-slots'
 import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'

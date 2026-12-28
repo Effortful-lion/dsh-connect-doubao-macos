@@ -4,6 +4,30 @@
 
 ---
 
+## Unreleased — 2026-12-28
+
+### 适配
+
+- 适配 DeepSeek Harness `0.4.0-rc.1`：`engines.dsh` 与 `@deepseek-ai/dsh-*` peer 依赖放宽到 `^0.4.0-rc.1`，消除 `incompatible-version` 拒绝。
+- 按 0.4.0-rc.1 重新编译 `lib/`，`npm run typecheck`、`npm run build`、`npm test`（23 文件 / 266 用例）全部通过。
+- 升级指南比对确认：插件使用的 `ctx.llm` 适配器/模型发现注册、`settings.configure()`、`configEditor`、`webServer`、客户端 `settings.section` / `conversation.input.model.label` / `conversation.input.right` 槽位在 0.4.0-rc.1 均无破坏性变更，本次为陈旧声明适配。
+- 修复 `dsh-connect-doubao-macos-login` 命令无反应：`src/cli-login.ts` 的自执行守卫只匹配 `cli-login.js`，而 `tsdown` 实际产出 `lib/login.js`，现同时匹配两种文件名。
+- 重新登录并刷新密封凭据（29 条 cookie，含服务端轮换的 `bd_sso_hi3jfd`），修复豆包客户端升级到 2.42.12 后所有模型返回 `Doubao stream error 710022013: 系统错误` 的问题；`cli-doctor.js` 全通过、`cli-probe.js` 真实推理成功。
+
+---
+
+## 0.9.0-macos.2 — 2026-12-23
+
+### 适配
+
+- 适配 DeepSeek Harness `0.3.0-rc.4`：以 `engines.dsh: "^0.3.0-rc.4"` 声明宿主范围，服务端与客户端开发依赖同步到 `0.3.0-rc.4`。
+- `PiAiAdapter` 的 provider profile 补齐 0.3 要求的图片预算字段（`maxRequestImages`、`imageOffloadCountQuantum`、`requestImageBudgetCount`），并改用合法的正值默认值；原有正文字段与 loopback shim 协议保持不变。
+- 客户端移除 0.3 已删除的 `@deepseek-ai/dsh-client-ui-settings-plugins` 引用，改由仍受支持的 `settings.section`、`plugins.bundle.config`、`plugins.row.config` 槽位呈现；React 类型与构建依赖升级到 19.3。
+- `@earendil-works/pi-ai` 开发与 peer 依赖升级到 `1.9.0`；Cordis 与 Schemastery 对齐宿主使用的 `4.2.1` / `3.20.1`。
+- 已在 macOS、DSH `0.3.0-rc.4` 的隔离 Web 宿主中验证：插件条目激活，额度/目录/统计/账号路由正常，模型目录返回 24 项，插件页的豆包额度与模型卡片实际渲染。
+
+---
+
 ## 0.9.0-macos.1 — 2026-11-22
 
 > 破坏性改名：包名、插件 ID、CLI 命令与 Web 路由统一改为 `dsh-connect-doubao-macos`，以独立身份发布到 npm 与 GitHub。

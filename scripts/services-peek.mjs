@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs'
 
 const A = 'E:/deepseek/resources/app.asar/dsh/node_modules/@deepseek-ai/'
-const targets = ['dsh-llm', 'dsh-host-webserver', 'dsh-settings', 'dsh-client-ui-slots', 'dsh-client-ui-settings-plugins', 'dsh-client-locale']
+const targets = ['dsh-llm', 'dsh-host-webserver', 'dsh-settings', 'dsh-client-ui-slots', 'dsh-client-locale']
 
 for (const t of targets) {
   let s

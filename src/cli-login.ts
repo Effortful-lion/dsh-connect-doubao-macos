@@ -67,7 +67,9 @@ process.stdout.setDefaultEncoding('utf8')
 
 // Only self-execute when this module is the process entrypoint, matching
 // `cli-probe.ts`, so `bin.ts` can import `main` without signing in by accident.
-if (process.argv[1] && /cli-login\.(js|ts|mjs)$/.test(process.argv[1])) {
+// tsdown emits this entry as `lib/login.js` (see package.json `bin`), so both
+// the source name and the built name must trigger self-execution.
+if (process.argv[1] && /(?:cli-login|login)\.(js|ts|mjs)$/.test(process.argv[1])) {
   main().then(
     (code) => { process.exitCode = code },
     (error: unknown) => {

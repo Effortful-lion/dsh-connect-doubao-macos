@@ -13,7 +13,6 @@ const want = [
   '@deepseek-ai/dsh-host-webserver',
   '@deepseek-ai/dsh-client-ui-slots',
   '@deepseek-ai/dsh-client-ui-settings',
-  '@deepseek-ai/dsh-client-ui-settings-plugins',
   '@deepseek-ai/dsh-client-locale',
   '@deepseek-ai/dsh-client-ui-primitives',
   '@deepseek-ai/dsh-client-ui-renderer',

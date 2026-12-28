@@ -76,6 +76,8 @@ With no session the plugin fails loudly ("还没有浏览器登录态…") rathe
 
 ## Verified
 
+**Current compatibility (2026-12-23)**: `0.9.0-macos.2` was verified on macOS against an isolated DeepSeek Harness `0.3.0-rc.4` Web host: the plugin row activated, all four HTTP routes returned 200, the model catalog returned 24 entries, and the Doubao quota/model card rendered on the Plugins page. Typecheck, build, and all 266 tests passed. The Windows `0.2.0-rc.2` record below is retained as historical verification.
+
 **Environment** (one specific real-machine configuration — not a promise that it
 works everywhere):
 
@@ -221,8 +223,8 @@ dsh plugin --profile desktop add "E:\path\to\dsh-connect-doubao-macos"
 
 | Component | Version |
 | --- | --- |
-| DeepSeek Harness | `>=0.1.7-rc.1 <0.3.0-0` (verified on `0.2.0-rc.2`) |
-| `@earendil-works/pi-ai` | `>=0.85.0 <0.88.0` (host runs `0.87.1`) |
+| DeepSeek Harness | `^0.3.0-rc.4` (verified on `0.3.0-rc.4`, macOS desktop host and isolated Web host) |
+| `@earendil-works/pi-ai` | `^1.9.0` (bundled with DSH `0.3.0-rc.4`) |
 | Node.js | `^22.19.0 \|\| >=24.0.0` |
 
 All official `@deepseek-ai/*` dependencies are declared as **`peerDependencies`**

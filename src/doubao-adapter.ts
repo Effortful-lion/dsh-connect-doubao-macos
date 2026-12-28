@@ -66,11 +66,21 @@ const INERT_AUTH: { credentials: CredentialStore; authContext: AuthContext } = {
 /** No per-token pricing is knowable for a subscription quota; report zero. */
 const NO_COST = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 } as const
 
-/** Image-request budgets: this route is text-only, so the caps are inert. */
+/**
+ * Image-request budgets required by the resolved 0.3 provider profile.
+ *
+ * This route is text-only, so pi-ai rejects image input before these caps are
+ * consulted. They still need a valid positive shape: the 0.3 profile resolver
+ * rejects zero caps, and the adapter reads them unconditionally when an image
+ * is present on a future image-capable route. Keep the host's documented
+ * defaults so an upgraded adapter does not inherit a stale inert placeholder.
+ */
 const REQUEST_IMAGE_BUDGETS = {
-  maxRequestImageBytes: 0,
-  requestImagePixelBudget: 0,
-  requestImageMaxBytes: 0,
+  maxRequestImageBytes: 20 * 1024 * 1024,
+  maxRequestImages: 50,
+  imageOffloadCountQuantum: 10,
+  requestImagePixelBudget: 2048 * 2048,
+  requestImageBudgetCount: 20,
 } as const
 
 /**
